@@ -1,0 +1,41 @@
+name: Neighborhood build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Production build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: neighborhood-app
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.21.0"
+          cache: npm
+          cache-dependency-path: neighborhood-app/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Gate 1 Production build
+        run: npm run build
+
+      - name: Gate 2 Automated tests
+        run: npm test
