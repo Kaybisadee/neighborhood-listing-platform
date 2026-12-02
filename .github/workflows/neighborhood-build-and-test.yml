@@ -39,3 +39,18 @@ jobs:
 
       - name: Gate 2 Automated tests
         run: npm test
+
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v3
+        with:
+          version: latest
+      - name: Gate 3 Data Migration Integrity
+        run: |
+          supabase start
+          supabase db reset --local --no-seed
+          supabase db lint --level error --fail-on error
+          echo "Gate 3 PASSED"
+
+      - name: Gate 4 RLS Enforcement
+        run: supabase test db
