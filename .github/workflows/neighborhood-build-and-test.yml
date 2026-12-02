@@ -60,3 +60,5 @@ jobs:
 
       - name: Gate 5 Accessibility
         run: npx playwright test e2e/accessibility.pw.ts
+      - name: Gate 6 Usability Core Flow
+        run: npx playwright test e2e/usability.pw.ts
